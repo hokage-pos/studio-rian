@@ -598,11 +598,11 @@ function panelPosting(d, teks, m) {
   tdk.onclick = () => w.remove();
   ya.onclick = async () => {
     const cap = ta.value.trim(); if (!cap) return toast('Caption masih kosong');
-    ya.disabled = true; tdk.disabled = true; ya.textContent = 'Mengirim...';
+    ya.disabled = true; tdk.disabled = true; ya.textContent = 'Mengirim...'; const er0 = w.querySelector('.errpost'); if (er0) er0.remove();
     try {
       await panggil({ mode: 'posting', caption: cap, foto: { data: m.fotoHasil.split(',')[1] } }, 60000);
       w.textContent = ''; w.appendChild(el('div', 'muted', '✓ Terkirim ke Make. Cek Page Facebook-mu beberapa detik lagi.'));
-    } catch (e) { ya.disabled = false; tdk.disabled = false; ya.textContent = 'Ya, posting sekarang'; toast(e.message || 'Gagal mengirim'); }
+    } catch (e) { ya.disabled = false; tdk.disabled = false; ya.textContent = 'Ya, posting sekarang'; let er = w.querySelector('.errpost'); if (!er) { er = el('div', 'errpost'); er.style.cssText = 'color:#b3261e;font-size:13px;margin-top:8px;word-break:break-word'; w.appendChild(er); } er.textContent = '✗ Gagal: ' + (e.message || 'tidak diketahui'); }
   };
 }
 function aksiHasil(d, agen, teks, judulAsal, m) {
