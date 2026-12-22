@@ -4,209 +4,838 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#d3261c">
+<meta name="theme-color" content="#16213e">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Studio Mas Kriuk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<title>Kantor AI</title>
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#1c1b22;--mut:#6b6a75;--line:#e6e2d8;--acc:#d3261c;--navy:#1b2a4a;--ok:#16794a;--sh:0 1px 2px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.06)}
-@media (prefers-color-scheme:dark){:root{--bg:#14131a;--card:#1e1d27;--ink:#f1eff7;--mut:#a09fae;--line:#33323f;--sh:0 1px 2px rgba(0,0,0,.4)}}
+:root{
+  --bg:#f2f4fa;--card:#ffffff;--ink:#16213e;--mut:#6b7280;--line:#e7e9f4;--soft:#f7f8fd;
+  --navy:#16213e;--navy2:#1d2b52;--accent:#ff6a3d;--accent-ink:#7a2a10;--ok:#1e9e5a;--warn:#f0a53c;
+  --display:"Baloo 2","Nunito",system-ui,sans-serif;--body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --radius:18px;--sh:0 1px 2px rgba(16,24,64,.04),0 10px 26px rgba(16,24,64,.07);
+}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1327;--card:#161c38;--ink:#eef0fb;--mut:#9aa1c4;--line:#262e52;--soft:#10152c;--navy:#0c1024;--navy2:#141a35;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 26px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 16px 60px}
-.w{max-width:620px;margin:0 auto}
-h1{font-size:22px;margin:6px 0 2px}
-.sub{color:var(--mut);margin:0 0 16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
-label{display:block;font-weight:700;font-size:13px;margin:10px 0 5px}
-input[type=text],input[type=password],select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px}
-.btn{border:0;background:var(--acc);color:#fff;font-weight:800;font-size:16px;padding:13px;border-radius:12px;width:100%;cursor:pointer;margin-top:14px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 var(--body)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{margin:0}
+.muted{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--sh)}
+.btn{border:0;background:var(--navy);color:#fff;font:700 14.5px var(--body);padding:10px 16px;border-radius:12px;cursor:pointer}
+.btn.accent{background:var(--accent);color:#fff}
+.btn.polos{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.kecil{font-size:13px;padding:7px 12px}
 .btn:disabled{opacity:.55;cursor:wait}
-.btn.sm{width:auto;font-size:12.5px;padding:7px 12px;margin:0;background:var(--navy)}
-.file{display:block;border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mut);cursor:pointer}
-.file b{color:var(--ink)}
-video{width:100%;max-height:260px;border-radius:12px;background:#000;margin-top:10px;display:none}
-.seg{display:flex;gap:8px}.seg button{flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
-.seg button.on{border-color:var(--acc);background:var(--acc);color:#fff}
-#st{margin-top:10px;font-size:13.5px;color:var(--mut);min-height:20px}
-#st.err{color:var(--acc);font-weight:700}
-.h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.h b{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
-.t{white-space:pre-wrap;word-break:break-word}
-.tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:2px;font-size:13px}
-ul{margin:4px 0 0;padding-left:20px}
-.sb{font-size:13.5px;border-top:1px solid var(--line);padding:5px 0}.sb i{color:var(--mut);font-style:normal;margin-right:8px}
-#hasil{display:none}
-.kecil{font-size:12.5px;color:var(--mut);margin-top:14px}
+.btn:active{transform:translateY(1px)}
+input[type=text],input[type=password],input[type=search],textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-size:15px}
+textarea{resize:vertical;min-height:70px}
+
+/* ---------- layout shell ---------- */
+.shell{display:flex;min-height:100dvh}
+.side{width:248px;flex:none;background:var(--navy);color:#fff;display:flex;flex-direction:column;padding:18px 14px;position:sticky;top:0;height:100dvh}
+.side .brand{display:flex;align-items:center;gap:10px;padding:4px 6px 18px}
+.side .brand img{width:38px;height:38px;border-radius:11px}
+.side .brand b{font:800 19px var(--display);display:block;line-height:1.1}
+.side .brand span{font-size:12px;opacity:.75}
+.side nav{display:flex;flex-direction:column;gap:3px;flex:1}
+.side nav button{display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;color:#cdd3ee;padding:10px 12px;border-radius:12px;font-weight:700;font-size:14.5px;cursor:pointer}
+.side nav button .ik{font-size:17px;width:20px;text-align:center}
+.side nav button[aria-current=page]{background:rgba(255,255,255,.12);color:#fff}
+.promo{background:linear-gradient(160deg,var(--navy2),var(--navy));border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;margin:10px 0}
+.promo b{font:800 15.5px var(--display);display:block;margin-bottom:3px}
+.promo p{margin:0 0 10px;font-size:12.5px;opacity:.8}
+.profil{display:flex;align-items:center;gap:9px;padding:10px 6px 2px;border-top:1px solid rgba(255,255,255,.1);margin-top:4px}
+.profil .av{width:34px;height:34px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.profil b{font-size:13.5px;display:block}.profil span{font-size:11.5px;opacity:.7}
+.profil button{margin-left:auto;background:none;border:0;color:#cdd3ee;font-size:18px;cursor:pointer}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:4}
+.topbar h2{font:800 19px var(--display)}
+.topbar .cari{flex:1;max-width:360px;position:relative;margin-left:10px}
+.topbar .cari input{padding-left:34px}
+.topbar .cari .ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.5}
+.menuBtn{display:none;background:none;border:0;font-size:22px;cursor:pointer;color:var(--ink)}
+
+.wrap{display:flex;gap:20px;padding:20px 22px 90px;align-items:flex-start}
+.kolom{flex:1;min-width:0}
+.panel-kanan{width:300px;flex:none;display:flex;flex-direction:column;gap:16px}
+
+.sect{padding:16px;margin-bottom:16px}
+.sect .h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sect .h h3{font:800 16.5px var(--display)}
+.sect .h a{font-size:13px;font-weight:800;color:var(--accent);cursor:pointer;background:none;border:0}
+
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi .card{padding:14px}
+.kpi .ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:8px}
+.kpi b{font:800 22px var(--display);display:block}
+.kpi .lb{font-size:12.5px;color:var(--mut)}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 4px}
+.chips button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+.grid-tim{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.kar{padding:14px}
+.kar .top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.kar .av{width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--soft);flex:none;border:1px solid var(--line)}
+.kar .av svg{width:100%;height:100%;display:block}
+.kar .nm{font:800 15.5px var(--display)}
+.kar .jb{font-size:12.5px;font-weight:700;color:var(--accent)}
+.kar .ds{font-size:13px;color:var(--mut);margin:7px 0 10px;min-height:36px}
+.kar .baris{display:flex;align-items:center;gap:8px}
+.badge{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--mut)}
+.badge.ok{background:#e4f6ec;color:var(--ok)}
+@media (prefers-color-scheme:dark){.badge.ok{background:#113524}}
+.kar .aksi-kar{display:flex;gap:7px;margin-top:11px}
+.kar .aksi-kar .btn{flex:1}
+
+.pane{display:none}.pane.on{display:block}
+
+.tugas-li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.tugas-li:last-child{border-bottom:0}
+.tugas-li .cek{width:19px;height:19px;border-radius:7px;border:2px solid var(--line);flex:none;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.tugas-li .cek.beres{background:var(--ok);border-color:var(--ok);color:#fff}
+.tugas-li .cek.kerja{border-color:var(--warn)}
+.tugas-li .tx b{display:block;font-size:13.5px;font-weight:800}
+.tugas-li .tx span{font-size:12px;color:var(--mut)}
+.kosong{border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mut)}
+.kosong b{display:block;font:800 16.5px var(--display);color:var(--ink);margin-bottom:4px}
+
+.aktivitas-li{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.aktivitas-li .ic{width:30px;height:30px;border-radius:9px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+.aktivitas-li b{font-size:13px;display:block}
+.aktivitas-li span{font-size:11.5px;color:var(--mut)}
+.bantuan{background:linear-gradient(160deg,var(--navy2),var(--navy));color:#fff;padding:16px;border-radius:var(--radius)}
+.bantuan b{font:800 15.5px var(--display);display:block;margin-bottom:3px}
+.bantuan p{margin:0 0 11px;font-size:12.5px;opacity:.82}
+.bantuan .btn{background:#fff;color:var(--navy);width:100%}
+
+/* ---------- kerja (chat) ---------- */
+.proyek{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}
+.tim-strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px}
+.tim-strip button{flex:none;width:68px;background:none;border:0;padding:0;cursor:pointer;text-align:center;font-weight:700;font-size:12px;color:var(--ink)}
+.tim-strip .a{display:block;width:58px;height:58px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--line);overflow:hidden;background:var(--card)}
+.tim-strip svg{width:100%;height:100%;display:block}
+.tim-strip button[aria-pressed=true] .a{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,106,61,.18)}
+
+#log{min-height:220px;max-height:calc(100dvh - 430px);overflow-y:auto;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:92%;padding:9px 13px;border:1px solid var(--line);border-radius:16px;white-space:pre-wrap;word-break:break-word;background:var(--card)}
+.m.me{align-self:flex-end;background:var(--navy);color:#fff;border-color:var(--navy)}
+.m.ai{align-self:flex-start;border-bottom-left-radius:4px}
+.m .dari{font:800 12.5px var(--display);color:var(--accent);margin-bottom:2px}
+.pnlpost{margin-top:8px;padding:10px;border:1px solid var(--line,#d9dde7);border-radius:10px;background:#fff}.pnlpost textarea{width:100%;margin:8px 0;box-sizing:border-box}
+.fotoc{display:block;width:100%;max-width:320px;border-radius:10px;margin:0 0 8px}.fotoc.kecil{max-width:120px}
+.aksi{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rencana{align-self:stretch;max-width:100%}
+.rencana ol{margin:6px 0 8px;padding-left:20px}
+.rencana li{margin-bottom:6px}
+.rencana .ket{font-size:13px;color:var(--mut)}
+.bahan{display:none;align-items:center;gap:8px;margin-top:10px;background:#fff3e8;color:var(--accent-ink);border:1px solid #ffd3bb;border-radius:12px;padding:6px 10px;font-size:13px}
+@media (prefers-color-scheme:dark){.bahan{background:#2a1a10;color:#ffcbb0;border-color:#4a2b14}}
+.bahan.on{display:flex}
+.bahan span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bahan button{border:0;background:none;font-weight:800;font-size:16px;cursor:pointer;color:inherit}
+.krm{display:flex;gap:8px;margin-top:10px}
+.krm textarea{min-height:52px;max-height:130px}
+.krm .btn{align-self:stretch;padding:0 18px}
+
+/* ---------- drive ---------- */
+.gb-hasil{margin-top:14px}
+.gb-hasil img{display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.gb-opsi{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.gb-opsi button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.gb-opsi button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gb-lbl{font-weight:700;font-size:13.5px;margin:12px 0 2px}
+.gb-err{background:#fdecea;color:#8a1c14;border:1px solid #f5c2bd;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:12px;word-break:break-word}
+@media (prefers-color-scheme:dark){.gb-err{background:#2d1513;color:#ffb4ab;border-color:#5a2723}}
+.drv img.gmb{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:12px;background:var(--soft);margin-bottom:8px}
+.drv{padding:14px;margin-bottom:10px}
+.drv .jd{font:800 16.5px var(--display)}
+.drv .mt{font-size:12px;color:var(--mut);margin:2px 0 8px}
+.drv .tx{white-space:pre-wrap;word-break:break-word;background:var(--soft);border-radius:12px;padding:10px;margin-bottom:8px;max-height:260px;overflow:auto;font-size:13.5px}
+.drv .tx.tutup{max-height:60px;overflow:hidden}
+
+.nav-bawah{display:none}
+.lembar{position:fixed;inset:0;background:rgba(10,15,40,.6);display:none;align-items:flex-end;justify-content:center;z-index:30}
+.lembar.on{display:flex}
+.lembar .isi2{background:var(--card);width:100%;max-width:520px;border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.lembar h3{font:800 20px var(--display);margin:0 0 6px}
+.tutup2{margin-top:10px;background:none;border:0;color:var(--mut);font-weight:700;cursor:pointer;padding:8px 0}
+.kecilt{font-size:13px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;z-index:40;display:none}
+
+/* ---------- mobile ---------- */
+@media (max-width:900px){
+  .side{position:fixed;left:0;top:0;bottom:0;z-index:25;transform:translateX(-100%);transition:transform .2s;width:250px}
+  .side.on{transform:translateX(0)}
+  .scrim{position:fixed;inset:0;background:rgba(10,15,40,.5);z-index:20;display:none}
+  .scrim.on{display:block}
+  .menuBtn{display:block}
+  .topbar .cari{display:none}
+  .wrap{flex-direction:column;padding:14px 14px 90px}
+  .panel-kanan{width:100%}
+  .kpi{grid-template-columns:repeat(2,1fr)}
+  .nav-bawah{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:7px 6px calc(7px + env(safe-area-inset-bottom));gap:4px;z-index:15}
+  .nav-bawah button{flex:1;border:0;background:none;border-radius:13px;padding:6px 2px;font:700 11.5px var(--body);cursor:pointer;color:var(--mut)}
+  .nav-bawah button[aria-current=page]{color:var(--accent)}
+  .nav-bawah span{display:block;font-size:18px;line-height:1.1}
+}
 </style>
 </head>
 <body>
-<div class="w">
-  <h1>🎬 Studio Mas Kriuk</h1>
-  <p class="sub">Pilih video, AI bikinin judul, caption, hashtag, saran edit, dan subtitle.</p>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="brand"><img src="icon-192.png" alt=""><div><b>Kantor AI</b><span id="brandSub">Rian Snack</span></div></div>
+    <nav id="navSide"></nav>
+    <div class="promo">
+      <b>✨ Kantor AI</b>
+      <p>Asisten cerdas buat tim Rian Snack.</p>
+      <button class="btn accent" style="width:100%" id="promoKe" type="button">Coba fitur AI →</button>
+    </div>
+    <div class="profil">
+      <div class="av">R</div>
+      <div><b>Rian</b><span>Admin</span></div>
+      <button id="kunci" type="button" aria-label="Pengaturan password">🔑</button>
+    </div>
+  </aside>
 
-  <div class="card">
-    <label for="pw">Password studio</label>
-    <input type="password" id="pw" placeholder="Isi sekali, nanti diingat HP ini" autocomplete="current-password">
+  <div class="main">
+    <header class="topbar">
+      <button class="menuBtn" id="bukaSide" type="button" aria-label="Buka menu">☰</button>
+      <h2 id="judulHal">Beranda</h2>
+      <div class="cari"><span class="ic">🔍</span><input type="search" placeholder="Cari karyawan atau proyek..." id="cariGlobal"></div>
+    </header>
 
-    <label>Video (maks 2 menit)</label>
-    <label class="file" for="vid"><b id="nmf">Pilih video dari HP / laptop</b><br><small>mp4 atau mov, bagusnya 15-60 detik</small></label>
-    <input type="file" id="vid" accept="video/*" hidden>
-    <video id="pv" controls playsinline muted></video>
+    <div class="wrap">
+      <div class="kolom">
+        <!-- BERANDA -->
+        <section class="pane on" id="pBeranda">
+          <p class="muted" style="margin:0 0 16px" id="sapaan"></p>
+          <div class="kpi" id="kpi"></div>
+          <div class="card sect">
+            <div class="h"><h3>Tim kami</h3><a id="keTimDariBeranda">Lihat semua</a></div>
+            <div class="grid-tim" id="timRingkas"></div>
+          </div>
+        </section>
 
-    <label>Jenis konten</label>
-    <div class="seg"><button type="button" id="jPromosi" class="on">Promosi Rian Snack</button><button type="button" id="jUmum">Umum / tips</button></div>
+        <!-- TIM -->
+        <section class="pane" id="pTim">
+          <div class="chips" id="filter"></div>
+          <div class="grid-tim" id="daftar"></div>
+        </section>
 
-    <label for="tp">Topik (boleh kosong)</label>
-    <input type="text" id="tp" placeholder="misal: snack buat nonton film" maxlength="200">
+        <!-- KERJA -->
+        <section class="pane" id="pKerja">
+          <div class="card sect" style="padding-bottom:4px">
+            <div class="proyek">
+              <select id="selProyek" aria-label="Proyek aktif"></select>
+              <button class="btn polos kecil" id="proyekBaru" type="button">+ Proyek</button>
+            </div>
+            <details style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:700;font-size:13.5px">Profil bisnis dan catatan proyek (dibaca semua karyawan)</summary>
+              <div class="gb-lbl">Profil bisnis (permanen, berlaku di semua proyek)</div>
+              <textarea id="profilBisnis" maxlength="600" style="margin-top:4px" placeholder="Siapa kamu, jualan apa, gaya bahasa, hal yang dilarang disebut"></textarea>
+              <div class="gb-lbl">Catatan proyek ini</div>
+              <textarea id="brief" placeholder="Misal: Jualan snack grosir, target ibu-ibu warung, gaya santai." maxlength="600" style="margin-top:4px"></textarea>
+            </details>
+            <div class="tim-strip" id="orang"></div>
+          </div>
+          <div id="area"></div>
+        </section>
 
-    <button class="btn" id="go" type="button">✨ Bikin konten</button>
-    <div id="st"></div>
+        <!-- GAMBAR -->
+        <section class="pane" id="pGambar">
+          <div class="card sect">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div id="gbAv" style="width:44px;height:44px"></div><div><b>Dewi · Bikin Gambar</b><div class="muted" style="font-size:12.5px">Tulis yang detail, makin lengkap makin bagus. Bahasa Inggris biasanya lebih akurat.</div></div></div>
+            <div class="gb-lbl">Mau gambar apa?</div>
+            <textarea id="gbDesk" maxlength="1200" placeholder="Misal: Semangkuk bakso urat mengepul di atas meja kayu, bawang goreng banyak, cahaya hangat, gaya foto jualan"></textarea>
+            <div class="gb-lbl">Gaya</div>
+            <div class="gb-opsi" id="gbGaya"></div>
+            <div class="gb-lbl">Ukuran</div>
+            <div class="gb-opsi" id="gbRasio"></div>
+            <button class="btn accent" id="gbGratis" type="button" style="width:100%">Buat Gambar GRATIS (Pollinations)</button>
+            <button class="btn polos" id="gbPrompt" type="button" style="width:100%;margin-top:8px">Minta Dewi tulis prompt (gratis)</button>
+            <button class="btn polos" id="gbBuat" type="button" style="width:100%;margin-top:8px">Buat Gambar lewat Google (butuh billing)</button>
+            <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;font-size:13px">Kunci Pollinations (opsional)</summary>
+              <p class="kecilt" style="margin:6px 0">Dipakai kalau gambar gratis ditolak. Bikin akun gratis di enter.pollinations.ai, lalu tempel kuncinya di sini. Disimpan di HP ini saja.</p>
+              <input type="password" id="polKey" placeholder="Tempel kunci di sini" autocomplete="off">
+            </details>
+            <div id="gbOut"></div>
+          </div>
+        </section>
+
+        <!-- DRIVE -->
+        <section class="pane" id="pDrive">
+          <div class="proyek" style="margin-bottom:12px"><select id="drvProyek" aria-label="Filter proyek"></select><button class="btn polos kecil" id="unduhSemua" type="button">Unduh semua</button></div>
+          <div id="drv"></div>
+        </section>
+      </div>
+
+      <aside class="panel-kanan" id="panelKanan">
+        <div class="card sect" id="kartuTugas">
+          <div class="h"><h3>Rencana Terbaru</h3><a id="keKerjaDariTugas">Buka</a></div>
+          <div id="tugasRingkas"></div>
+        </div>
+        <div class="card sect">
+          <div class="h"><h3>Aktivitas Terbaru</h3></div>
+          <div id="aktivitas"></div>
+        </div>
+        <div class="bantuan">
+          <b>Butuh bantuan?</b>
+          <p>Tanya Laras (manajer) buat bagi tugas ke tim kamu.</p>
+          <button class="btn" id="tanyaLaras" type="button">Tanya Laras →</button>
+        </div>
+      </aside>
+    </div>
   </div>
+</div>
 
-  <div id="hasil"></div>
-  <p class="kecil">Video tidak diunggah ke mana-mana. Yang dikirim ke AI hanya beberapa gambar kecil dan suaranya. Cek dulu hasilnya sebelum posting.</p>
+<nav class="nav-bawah" aria-label="Menu utama" id="navBawah"></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="lembar" id="lembar" role="dialog" aria-modal="true" aria-labelledby="jdPw">
+  <div class="isi2">
+    <h3 id="jdPw">Password</h3>
+    <p class="kecilt" style="margin-bottom:12px">Sama dengan KONTEN_RAHASIA di Supabase. Disimpan di HP ini saja.</p>
+    <input type="password" id="pw" placeholder="Ketik password" autocomplete="current-password">
+    <button class="btn accent" id="pwOk" type="button" style="margin-top:14px;width:100%">Simpan</button>
+    <button class="tutup2" id="pwTutup" type="button">Nanti saja</button>
+  </div>
 </div>
 
 <script>
 const CONFIG = {
-  FUNGSI: 'https://zfjwitulkbhjcqlcubxa.supabase.co/functions/v1/video-ai',
-  SUPABASE_KEY: 'sb_publishable_7c1l7N-epqM8Ah1X9pLQNw_6YNCjwtP',
-  LINK_PESAN: 'kasir-rian.vercel.app/pesan.html'
+  FUNGSI: 'https://zfjwitulkbhjcqlcubxa.supabase.co/functions/v1/kantor-ai',
+  SUPABASE_KEY: 'sb_publishable_7c1l7N-epqM8Ah1X9pLQNw_6YNCjwtP'
 };
+/* ---------- daftar karyawan ---------- */
+const MANAJER = { id: 'manajer', nama: 'Laras', jabatan: 'Manajer Proyek', warna: '#16213e', rambut: 'sanggul', aks: 'dasi', kulit: '#e8b48a' };
+const STAF = [
+  { id: 'ide', nama: 'Rani', jabatan: 'Pencari Ide Konten', bidang: 'Konten', ds: 'Memberi 5 sampai 10 ide video dan postingan, atau menyusun kalender konten.', warna: '#2f5bea', rambut: 'panjang', aks: 'lampu', kulit: '#f2c29b' },
+  { id: 'script', nama: 'Sandi', jabatan: 'Penulis Script Video', bidang: 'Konten', ds: 'Menulis script video pendek dengan hook, adegan, dan ajakan di akhir.', warna: '#d8261c', rambut: 'pendek', aks: 'pensil', kulit: '#d9a07a' },
+  { id: 'hook', nama: 'Bagas', jabatan: 'Ahli Hook dan Judul', bidang: 'Konten', ds: 'Membuat hook dan judul yang bikin orang berhenti scroll, dalam beberapa gaya.', warna: '#ffc72c', rambut: 'jambul', aks: 'mulut', kulit: '#f2c29b' },
+  { id: 'caption', nama: 'Citra', jabatan: 'Penulis Caption dan Hashtag', bidang: 'Konten', ds: 'Caption siap pakai untuk TikTok, Instagram, YouTube Shorts, Facebook, plus hashtag.', warna: '#1e9e5a', rambut: 'panjang', aks: 'pensil', kulit: '#e8b48a' },
+  { id: 'gambar', nama: 'Dewi', jabatan: 'Penulis Prompt Gambar', bidang: 'Desain', ds: 'Menulis prompt gambar, dan di tab Gambar dia langsung membuat gambarnya.', warna: '#9b4dca', rambut: 'sanggul', aks: 'kacamata', kulit: '#f2c29b' },
+  { id: 'video', nama: 'Eko', jabatan: 'Prompt dan Storyboard Video', bidang: 'Desain', ds: 'Menyusun storyboard per adegan dan prompt video. Dia menulis rencana, bukan membuat videonya.', warna: '#e8740c', rambut: 'pendek', aks: 'kamera', kulit: '#c98d68' },
+  { id: 'penawaran', nama: 'Fajar', jabatan: 'Penulis Penawaran', bidang: 'Jualan dan CS', ds: 'Pesan jualan untuk WhatsApp, DM, atau status. Beberapa versi, tanpa diskon karangan.', warna: '#d8261c', rambut: 'jambul', aks: 'dasi', kulit: '#d9a07a' },
+  { id: 'cs', nama: 'Gita', jabatan: 'Pembalas Pelanggan', bidang: 'Jualan dan CS', ds: 'Membalas pertanyaan dan keluhan pelanggan dengan sopan dan solutif.', warna: '#00a3a3', rambut: 'panjang', aks: 'headset', kulit: '#f2c29b' },
+  { id: 'tagih', nama: 'Hadi', jabatan: 'Follow Up dan Penagih Sopan', bidang: 'Jualan dan CS', ds: 'Pesan follow up dan tagihan yang sopan tapi tegas, dari halus sampai tegas.', warna: '#1b6bd8', rambut: 'pendek', aks: 'dasi', kulit: '#c98d68' },
+  { id: 'tulis', nama: 'Intan', jabatan: 'Penulis dan Editor', bidang: 'Umum', ds: 'Menulis dan merapikan teks apa saja: surat, pengumuman, email, artikel singkat.', warna: '#ffc72c', rambut: 'sanggul', aks: 'pensil', kulit: '#e8b48a' },
+  { id: 'riset', nama: 'Joko', jabatan: 'Periset dan Pemikir', bidang: 'Umum', ds: 'Membandingkan pilihan dan merangkum topik. Dia tidak browsing, jadi cek lagi fakta pentingnya.', warna: '#16213e', rambut: 'botak', aks: 'kacamata', kulit: '#d9a07a' },
+  { id: 'ringkas', nama: 'Kirana', jabatan: 'Peringkas', bidang: 'Umum', ds: 'Meringkas teks panjang jadi poin inti dan tindak lanjut.', warna: '#1e9e5a', rambut: 'pendek', aks: 'kacamata', kulit: '#f2c29b' },
+];
+const ADA = Object.fromEntries([MANAJER, ...STAF].map(a => [a.id, a]));
+
+/* ---------- alat dasar ---------- */
 const $ = id => document.getElementById(id);
-let jenis = 'promosi', berkas = null;
-const simpan = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-const baca = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
-$('pw').value = baca('studio_pw');
-$('jPromosi').onclick = () => { jenis = 'promosi'; $('jPromosi').classList.add('on'); $('jUmum').classList.remove('on'); };
-$('jUmum').onclick = () => { jenis = 'umum'; $('jUmum').classList.add('on'); $('jPromosi').classList.remove('on'); };
-const st = (t, err) => { $('st').textContent = t; $('st').className = err ? 'err' : ''; };
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const simpan = (k, v) => { try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch (e) {} };
+const bacaJ = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const bacaS = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+let PW = bacaS('kantor_pw');
+let TIM = bacaJ('kantor_tim', []).filter(id => ADA[id] && id !== 'manajer');
+let PROYEK = bacaJ('kantor_proyek', [{ nama: 'Umum', brief: '' }]);
+if (!PROYEK.length) PROYEK = [{ nama: 'Umum', brief: '' }];
+let AKTIF = bacaS('kantor_aktif'); if (!PROYEK.some(p => p.nama === AKTIF)) AKTIF = PROYEK[0].nama;
+let DRIVE = bacaJ('kantor_drive', []);
+let toastT;
+function toast(t) { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => e.style.display = 'none', 1800); }
+const salin = async t => { try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (_) {} a.remove(); } toast('Tersalin'); };
+const unduh = (nama, isi) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([isi], { type: 'text/plain;charset=utf-8' })); a.download = nama; document.body.appendChild(a); a.click(); a.remove(); };
+const proyekNow = () => PROYEK.find(p => p.nama === AKTIF) || PROYEK[0];
 
-$('vid').onchange = e => {
-  berkas = e.target.files[0] || null;
-  if (!berkas) return;
-  $('nmf').textContent = berkas.name;
-  const v = $('pv'); v.src = URL.createObjectURL(berkas); v.style.display = 'block';
-  st('');
+/* ---------- profil bisnis permanen (dikirim ke semua karyawan lewat "brief") ---------- */
+const PROFIL_AWAL = 'Kamu karyawan RIAN SNACK. Bosmu Rian. Jualan: Roti Sisir, Basreng, Cimol, dan snack grosir di Banten. Rian pengepul/penjual, bukan produsen, jadi jangan bilang buatan sendiri. Gaya bahasa: Sunda blak-blakan, santai, ala juragan. Harga beli dan nama supplier JANGAN PERNAH disebut. Ajakan beli (CTA) selalu lewat WhatsApp, bukan keranjang kuning. Kamu cuma bikin naskah, caption, dan ide; Rian yang praktek di video.';
+let PROFIL = bacaS('kantor_profil') || PROFIL_AWAL;
+const briefGabung = () => { const b = proyekNow().brief; return (PROFIL + (b ? '\nCatatan proyek: ' + b : '')).slice(0, 1200); };
+
+/* ---------- wajah karyawan (ilustrasi kartun, BUKAN foto asli) ---------- */
+function wajah(a) {
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 64 64'); svg.setAttribute('aria-hidden', 'true');
+  const t = (tag, at) => { const e = document.createElementNS(ns, tag); Object.keys(at).forEach(x => e.setAttribute(x, at[x])); svg.appendChild(e); return e; };
+  const S = '#16213e';
+  t('rect', { width: 64, height: 64, fill: a.warna });
+  if (a.rambut === 'panjang') t('path', { d: 'M15 34c-2-16 6-24 17-24s19 8 17 24c0 8-2 14-4 16V36H19v14c-2-2-4-8-4-16z', fill: S });
+  t('path', { d: 'M8 64c2-14 12-18 24-18s22 4 24 18z', fill: '#fff', stroke: S, 'stroke-width': 2.5 });
+  if (a.aks === 'dasi') t('path', { d: 'M32 47l-3 4 3 12 3-12z', fill: '#d8261c', stroke: S, 'stroke-width': 1.5 });
+  t('circle', { cx: 32, cy: 33, r: 15, fill: a.kulit, stroke: S, 'stroke-width': 2.5 });
+  if (a.rambut === 'pendek') t('path', { d: 'M17 31c0-11 7-16 15-16s15 5 15 16c-4-5-26-5-30 0z', fill: S });
+  if (a.rambut === 'jambul') { t('path', { d: 'M17 31c0-11 7-16 15-16s15 5 15 16c-4-5-26-5-30 0z', fill: S }); t('path', { d: 'M30 16c1-6 6-8 9-6-3 0-4 3-4 6z', fill: S }); }
+  if (a.rambut === 'sanggul') { t('path', { d: 'M17 31c0-11 7-16 15-16s15 5 15 16c-4-5-26-5-30 0z', fill: S }); t('circle', { cx: 32, cy: 13, r: 6, fill: S }); }
+  if (a.rambut === 'panjang') t('path', { d: 'M17 32c0-12 7-17 15-17s15 5 15 17c-3-6-9-8-15-8s-12 2-15 8z', fill: S });
+  if (a.aks === 'kacamata') { [25, 39].forEach(x => t('circle', { cx: x, cy: 34, r: 5.5, fill: '#fff', 'fill-opacity': .5, stroke: S, 'stroke-width': 2.2 })); t('path', { d: 'M30.5 34h3', stroke: S, 'stroke-width': 2.2 }); }
+  [26, 38].forEach(x => t('circle', { cx: x, cy: 34, r: 2, fill: S }));
+  if (a.aks === 'mulut') t('ellipse', { cx: 32, cy: 42, rx: 5.5, ry: 4, fill: '#7a1410', stroke: S, 'stroke-width': 2 });
+  else t('path', { d: 'M26 41c3 4 9 4 12 0', fill: 'none', stroke: S, 'stroke-width': 2.4, 'stroke-linecap': 'round' });
+  if (a.aks === 'pensil') t('path', { d: 'M47 21l-6 14', stroke: '#ffc72c', 'stroke-width': 4, 'stroke-linecap': 'round' });
+  if (a.aks === 'headset') { t('path', { d: 'M16 33c0-12 7-18 16-18s16 6 16 18', fill: 'none', stroke: '#fff', 'stroke-width': 3 }); t('rect', { x: 12, y: 30, width: 7, height: 10, rx: 3, fill: '#fff', stroke: S, 'stroke-width': 2 }); t('path', { d: 'M17 40c3 5 8 7 12 7', fill: 'none', stroke: '#fff', 'stroke-width': 2.4 }); }
+  if (a.aks === 'lampu') { t('circle', { cx: 50, cy: 14, r: 7, fill: '#ffc72c', stroke: S, 'stroke-width': 2 }); t('path', { d: 'M47 22h6', stroke: S, 'stroke-width': 2 }); }
+  if (a.aks === 'kamera') { t('rect', { x: 40, y: 8, width: 18, height: 12, rx: 3, fill: '#fff', stroke: S, 'stroke-width': 2 }); t('circle', { cx: 49, cy: 14, r: 3.4, fill: S }); }
+  return svg;
+}
+const bungkusAv = (a, cls) => { const d = el('div', cls || 'av'); d.appendChild(wajah(a)); return d; };
+
+/* ---------- navigasi (sidebar desktop + bottom nav mobile, dibangun dari 1 sumber) ---------- */
+const TAB = {
+  beranda: { ik: '🏠', label: 'Beranda', judul: 'Beranda' },
+  tim: { ik: '👥', label: 'Tim', judul: 'Tim' },
+  kerja: { ik: '💬', label: 'Kerja', judul: 'Kerja' },
+  gambar: { ik: '🎨', label: 'Gambar', judul: 'Gambar AI' },
+  drive: { ik: '🗂️', label: 'Drive', judul: 'Drive' },
 };
+let TAB_AKTIF = 'beranda';
+function bangunNav() {
+  const ns = $('navSide'); ns.textContent = '';
+  const nb = $('navBawah'); nb.textContent = '';
+  Object.keys(TAB).forEach(k => {
+    const info = TAB[k];
+    const b1 = el('button'); b1.type = 'button'; b1.innerHTML = '<span class="ik">' + info.ik + '</span><span>' + info.label + '</span>';
+    b1.onclick = () => ke(k); ns.appendChild(b1);
+    const b2 = el('button'); b2.type = 'button'; b2.innerHTML = '<span>' + info.ik + '</span>' + info.label;
+    b2.onclick = () => ke(k); nb.appendChild(b2);
+  });
+  tandaiNav();
+}
+function tandaiNav() {
+  [...$('navSide').children].forEach((b, i) => { const k = Object.keys(TAB)[i]; if (k === TAB_AKTIF) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  [...$('navBawah').children].forEach((b, i) => { const k = Object.keys(TAB)[i]; if (k === TAB_AKTIF) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+}
+function ke(t) {
+  TAB_AKTIF = t;
+  Object.keys(TAB).forEach(k => $('p' + k[0].toUpperCase() + k.slice(1)).classList.toggle('on', k === t));
+  $('judulHal').textContent = TAB[t].judul;
+  tandaiNav();
+  tutupSide();
+  if (t === 'beranda') gambarBeranda(); if (t === 'tim') gambarTim(); if (t === 'kerja') gambarKerja(); if (t === 'gambar') gambarGambar(); if (t === 'drive') gambarDrive();
+  window.scrollTo(0, 0);
+}
+/* menu mobile (hamburger) */
+const bukaSide = () => { $('side').classList.add('on'); $('scrim').classList.add('on'); };
+const tutupSide = () => { $('side').classList.remove('on'); $('scrim').classList.remove('on'); };
+$('bukaSide').onclick = bukaSide; $('scrim').onclick = tutupSide;
 
-function muat(v) {
-  return new Promise((ok, gagal) => {
-    if (v.readyState >= 1 && v.duration) return ok();
-    v.onloadedmetadata = () => ok();
-    v.onerror = () => gagal(new Error('Video tidak bisa dibaca di browser ini. Coba format mp4.'));
+/* ---------- password ---------- */
+const bukaPw = () => { $('pw').value = PW; $('lembar').classList.add('on'); setTimeout(() => $('pw').focus(), 50); };
+$('kunci').onclick = bukaPw; $('pwTutup').onclick = () => $('lembar').classList.remove('on');
+$('pwOk').onclick = () => { const v = $('pw').value.trim(); if (!v) return; PW = v; simpan('kantor_pw', v); $('lembar').classList.remove('on'); toast('Password disimpan'); };
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('pwOk').click(); });
+if (!PW) bukaPw();
+
+/* ---------- server ---------- */
+async function panggil(badan, batas) {
+  if (!PW) { bukaPw(); throw new Error('Isi password dulu.'); }
+  const host = CONFIG.FUNGSI.split('/')[2];
+  const c = new AbortController(); const w = setTimeout(() => c.abort(), batas || 70000);
+  let res;
+  try {
+    res = await fetch(CONFIG.FUNGSI, { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json', 'apikey': CONFIG.SUPABASE_KEY, 'Authorization': 'Bearer ' + CONFIG.SUPABASE_KEY, 'x-konten-key': PW }, body: JSON.stringify(badan) });
+  } catch (e) {
+    throw new Error(e && e.name === 'AbortError' ? 'Server tidak menjawab tepat waktu (' + host + '). Cek Logs function kantor-ai di Supabase.' : 'Server tidak merespons (' + host + '). Cek: project Supabase aktif dan function kantor-ai sudah di-deploy.');
+  } finally { clearTimeout(w); }
+  const r = await res.json().catch(() => ({}));
+  if (res.status === 401) throw new Error('Password salah. Samakan dengan KONTEN_RAHASIA di Supabase.');
+  if (res.status === 404) throw new Error('Function kantor-ai tidak ditemukan di ' + host + '.');
+  if (!res.ok || r.error) throw new Error(r.error || ('Gagal (' + res.status + ')'));
+  return r;
+}
+
+/* ---------- aktivitas (dari Drive asli, bukan data palsu) ---------- */
+function waktuRingkas(iso) {
+  const d = new Date(iso), s = Math.round((Date.now() - d.getTime()) / 1000);
+  if (s < 60) return 'barusan'; if (s < 3600) return Math.floor(s / 60) + ' menit lalu'; if (s < 86400) return Math.floor(s / 3600) + ' jam lalu';
+  return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+}
+function gambarAktivitas(wadah, maks) {
+  wadah.textContent = '';
+  const isi = DRIVE.slice(0, maks || 6);
+  if (!isi.length) { wadah.appendChild(el('div', 'muted', 'Belum ada aktivitas. Mulai ngobrol di tab Kerja.')); return; }
+  isi.forEach(d => {
+    const li = el('div', 'aktivitas-li');
+    li.appendChild(el('div', 'ic', '📄'));
+    const tx = el('div'); tx.appendChild(el('b', '', (ADA[d.agen] ? ADA[d.agen].nama : d.agen) + ' menyimpan hasil')); tx.appendChild(el('span', '', d.judul + ' · ' + waktuRingkas(d.waktu)));
+    li.appendChild(tx); wadah.appendChild(li);
   });
 }
-function geser(v, t) {
-  return new Promise(ok => { const f = () => { v.removeEventListener('seeked', f); ok(); }; v.addEventListener('seeked', f); v.currentTime = t; });
-}
-async function ambilFrame() {
-  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto';
-  v.src = URL.createObjectURL(berkas);
-  await muat(v);
-  const d = v.duration;
-  if (!isFinite(d) || d <= 0) throw new Error('Durasi video tidak terbaca.');
-  if (d > 125) throw new Error('Video terlalu panjang (' + Math.round(d) + ' detik). Maksimal 2 menit.');
-  const n = Math.min(8, Math.max(3, Math.round(d / 5)));
-  const c = document.createElement('canvas'); const sk = Math.min(1, 512 / Math.max(v.videoWidth, v.videoHeight, 1));
-  c.width = Math.round(v.videoWidth * sk) || 320; c.height = Math.round(v.videoHeight * sk) || 568;
-  const x = c.getContext('2d'); const out = [];
-  for (let i = 0; i < n; i++) {
-    await geser(v, Math.min(d - 0.05, (d * (i + 0.5)) / n));
-    x.drawImage(v, 0, 0, c.width, c.height);
-    out.push(c.toDataURL('image/jpeg', 0.7).split(',')[1]);
-  }
-  URL.revokeObjectURL(v.src);
-  return { frames: out, durasi: d };
-}
-function wav16k(buf) {
-  const sr = 16000, data = buf.getChannelData(0), n = data.length, w = new DataView(new ArrayBuffer(44 + n * 2));
-  const s = (o, t) => { for (let i = 0; i < t.length; i++) w.setUint8(o + i, t.charCodeAt(i)); };
-  s(0, 'RIFF'); w.setUint32(4, 36 + n * 2, true); s(8, 'WAVEfmt '); w.setUint32(16, 16, true); w.setUint16(20, 1, true); w.setUint16(22, 1, true);
-  w.setUint32(24, sr, true); w.setUint32(28, sr * 2, true); w.setUint16(32, 2, true); w.setUint16(34, 16, true); s(36, 'data'); w.setUint32(40, n * 2, true);
-  for (let i = 0; i < n; i++) { const v = Math.max(-1, Math.min(1, data[i])); w.setInt16(44 + i * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true); }
-  return new Uint8Array(w.buffer);
-}
-function keB64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
-async function ambilAudio(durasi) {
-  try {
-    if (berkas.size > 120 * 1024 * 1024) return '';
-    const AC = window.AudioContext || window.webkitAudioContext; const ac = new AC();
-    const asli = await ac.decodeAudioData(await berkas.arrayBuffer()); ac.close && ac.close();
-    const dur = Math.min(asli.duration, 120);
-    const oc = new OfflineAudioContext(1, Math.max(1, Math.ceil(dur * 16000)), 16000);
-    const src = oc.createBufferSource(); src.buffer = asli; src.connect(oc.destination); src.start(0);
-    return keB64(wav16k(await oc.startRendering()));
-  } catch (e) { return ''; }
-}
 
-const salin = async (t, btn) => {
-  try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (_) {} a.remove(); }
-  const l = btn.textContent; btn.textContent = '✓ Tersalin'; setTimeout(() => btn.textContent = l, 1500);
-};
-function blok(judul, isi, teksSalin) {
-  const d = document.createElement('div'); d.className = 'card';
-  const h = document.createElement('div'); h.className = 'h';
-  const b = document.createElement('b'); b.textContent = judul; h.appendChild(b);
-  if (teksSalin) { const k = document.createElement('button'); k.className = 'btn sm'; k.type = 'button'; k.textContent = 'Salin'; k.onclick = () => salin(teksSalin, k); h.appendChild(k); }
-  d.appendChild(h); d.appendChild(isi); return d;
+/* ---------- BERANDA ---------- */
+function rencanaTerbaruManajer() {
+  const L = LOG['manajer'] || []; for (let i = L.length - 1; i >= 0; i--) if (L[i].jenis === 'rencana') return L[i].data; return null;
 }
-const teks = t => { const p = document.createElement('div'); p.className = 't'; p.textContent = t || '-'; return p; };
-const waktu = (s, koma) => { const j = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), d = Math.floor(s % 60), ms = Math.round((s % 1) * 1000); const z = (n, p) => String(n).padStart(p, '0'); return z(j, 2) + ':' + z(m, 2) + ':' + z(d, 2) + (koma ? ',' : '.') + z(ms, 3); };
+function gambarBeranda() {
+  const jam = new Date().getHours();
+  $('sapaan').textContent = (jam < 11 ? 'Selamat pagi' : jam < 15 ? 'Selamat siang' : jam < 18 ? 'Selamat sore' : 'Selamat malam') + ', Rian 👋 Ini ringkasan Kantor AI hari ini.';
+  const rencana = rencanaTerbaruManajer();
+  const besar = rencana ? rencana.rencana.filter(s => s.status === 'beres').length : 0;
+  const totalL = rencana ? rencana.rencana.length : 0;
+  const kpi = $('kpi'); kpi.textContent = '';
+  const tile = (ic, bg, nilai, label) => { const c = el('div', 'card'); const i = el('div', 'ic', ic); i.style.background = bg; c.appendChild(i); c.appendChild(el('b', '', String(nilai))); c.appendChild(el('div', 'lb', label)); kpi.appendChild(c); };
+  tile('👥', '#e7ecff', TIM.length, 'Karyawan direkrut');
+  tile('📁', '#fff1e6', PROYEK.length, 'Proyek aktif');
+  tile('✅', '#e4f6ec', totalL ? besar + '/' + totalL : '0', 'Langkah rencana beres');
+  tile('🗂️', '#f1edff', DRIVE.length, 'File di Drive');
 
-function tampil(r) {
-  const h = $('hasil'); h.textContent = ''; h.style.display = 'block';
-  h.appendChild(blok('Hook (teks di detik pertama)', teks(r.hook), r.hook));
-  h.appendChild(blok('Judul', teks(r.judul), r.judul));
-  const tag = (r.hashtag || []).join(' ');
-  h.appendChild(blok('Caption TikTok', teks(r.caption_tiktok + (tag ? '\n\n' + tag : '')), r.caption_tiktok + (tag ? '\n\n' + tag : '')));
-  h.appendChild(blok('Caption YouTube Shorts', teks(r.caption_youtube + (tag ? '\n\n' + tag : '')), r.caption_youtube + (tag ? '\n\n' + tag : '')));
-  h.appendChild(blok('Caption Facebook', teks(r.caption_facebook), r.caption_facebook));
-  const tg = document.createElement('div'); (r.hashtag || []).forEach(x => { const s = document.createElement('span'); s.className = 'tag'; s.textContent = x; tg.appendChild(s); });
-  h.appendChild(blok('Hashtag', tg, tag));
-  const ul = document.createElement('ul'); (r.saran_edit || []).forEach(x => { const li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
-  h.appendChild(blok('Saran edit', ul, (r.saran_edit || []).join('\n')));
-  const sb = document.createElement('div');
-  if (r.subtitle && r.subtitle.length) {
-    r.subtitle.forEach(x => { const d = document.createElement('div'); d.className = 'sb'; const i = document.createElement('i'); i.textContent = waktu(x.mulai).slice(3, 8) + '–' + waktu(x.selesai).slice(3, 8); d.appendChild(i); d.appendChild(document.createTextNode(x.teks)); sb.appendChild(d); });
-    const srt = r.subtitle.map((x, i) => (i + 1) + '\n' + waktu(x.mulai, true) + ' --> ' + waktu(x.selesai, true) + '\n' + x.teks + '\n').join('\n');
-    const card = blok('Subtitle (bisa ditempel di CapCut)', sb, r.subtitle.map(x => x.teks).join('\n'));
-    const dl = document.createElement('button'); dl.className = 'btn sm'; dl.style.marginTop = '10px'; dl.type = 'button'; dl.textContent = '⬇ Unduh .srt';
-    dl.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([srt], { type: 'text/plain' })); a.download = 'subtitle.srt'; document.body.appendChild(a); a.click(); a.remove(); };
-    card.appendChild(dl); h.appendChild(card);
+  const tr = $('timRingkas'); tr.textContent = '';
+  if (!TIM.length) {
+    const k = el('div', 'kosong'); k.appendChild(el('b', '', 'Belum ada karyawan direkrut')); k.appendChild(document.createTextNode('Buka tab Tim buat mulai rekrut.'));
+    tr.appendChild(k);
   } else {
-    h.appendChild(blok('Subtitle', teks('Tidak ada ucapan yang terbaca di video ini. Pakai teks hook di atas sebagai teks layar.'), ''));
+    TIM.slice(0, 6).map(id => ADA[id]).forEach(a => tr.appendChild(kartuKaryawan(a, false)));
   }
-  h.scrollIntoView({ behavior: 'smooth' });
+  $('keTimDariBeranda').onclick = () => ke('tim');
+
+  const tugasBox = $('tugasRingkas'); tugasBox.textContent = '';
+  if (!rencana) {
+    tugasBox.appendChild(el('div', 'kosong', '')).appendChild(document.createTextNode('Belum ada rencana. Minta Laras bikinin di tab Kerja.'));
+  } else {
+    rencana.rencana.forEach(s => {
+      const li = el('div', 'tugas-li');
+      const cek = el('div', 'cek' + (s.status === 'beres' ? ' beres' : s.status === 'kerja' ? ' kerja' : '')); cek.textContent = s.status === 'beres' ? '✓' : '';
+      const tx = el('div', 'tx'); tx.appendChild(el('b', '', ADA[s.agen].nama + ' · ' + s.jabatan)); tx.appendChild(el('span', '', { tunggu: 'menunggu', kerja: 'lagi dikerjakan', beres: 'beres', gagal: 'gagal' }[s.status]));
+      li.appendChild(cek); li.appendChild(tx); tugasBox.appendChild(li);
+    });
+  }
+  $('keKerjaDariTugas').onclick = () => ke('kerja');
+  gambarAktivitas($('aktivitas'), 6);
+  $('tanyaLaras').onclick = () => { ke('kerja'); agenAktif = 'manajer'; gambarKerja(); };
+}
+$('promoKe').onclick = () => ke('kerja');
+
+/* ---------- kartu karyawan (dipakai Beranda & Tim) ---------- */
+function kartuKaryawan(a, lengkap) {
+  const ok = TIM.includes(a.id);
+  const k = el('div', 'card kar');
+  const top = el('div', 'top'); top.appendChild(bungkusAv(a));
+  const nm = el('div'); nm.appendChild(el('div', 'nm', a.nama)); nm.appendChild(el('div', 'jb', a.jabatan)); top.appendChild(nm);
+  k.appendChild(top);
+  if (lengkap !== false) { k.appendChild(el('div', 'ds', a.ds)); k.appendChild(el('span', 'badge' + (ok ? ' ok' : ''), ok ? 'Siap dipanggil' : 'Belum direkrut')); }
+  const aksi = el('div', 'aksi-kar');
+  const bRekrut = el('button', 'btn ' + (ok ? 'polos' : 'accent') + ' kecil', ok ? 'Lepas' : 'Rekrut'); bRekrut.type = 'button';
+  bRekrut.onclick = () => { if (ok) TIM = TIM.filter(x => x !== a.id); else TIM.push(a.id); simpan('kantor_tim', TIM); gambarTim(); if (TAB_AKTIF === 'beranda') gambarBeranda(); toast(ok ? a.nama + ' dilepas' : a.nama + ' direkrut'); };
+  aksi.appendChild(bRekrut);
+  if (ok) { const bChat = el('button', 'btn polos kecil', 'Ajak kerja'); bChat.type = 'button'; bChat.onclick = () => { ke('kerja'); agenAktif = a.id; gambarKerja(); }; aksi.appendChild(bChat); }
+  k.appendChild(aksi);
+  return k;
 }
 
-$('go').onclick = async () => {
-  const pw = $('pw').value.trim();
-  if (!pw) return st('Isi password studio dulu.', true);
-  if (!berkas) return st('Pilih videonya dulu.', true);
-  simpan('studio_pw', pw);
-  $('go').disabled = true; $('hasil').style.display = 'none';
-  try {
-    st('1/3 Mengambil gambar dari video...');
-    const { frames, durasi } = await ambilFrame();
-    st('2/3 Mengambil suara...');
-    const audio = await ambilAudio(durasi);
-    st('3/3 AI lagi mikir, sebentar ya... 🤔' + (audio ? '' : ' (suara tidak terbaca, AI hanya lihat gambar)'));
-    const c = new AbortController(); const w = setTimeout(() => c.abort(), 90000);
-    let res;
-    try {
-      res = await fetch(CONFIG.FUNGSI, { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json', 'apikey': CONFIG.SUPABASE_KEY, 'Authorization': 'Bearer ' + CONFIG.SUPABASE_KEY, 'x-konten-key': pw }, body: JSON.stringify({ jenis, topik: $('tp').value.trim(), link: CONFIG.LINK_PESAN, durasi: Math.round(durasi), frames, audio }) });
-    } finally { clearTimeout(w); }
-    const r = await res.json().catch(() => ({}));
-    if (!res.ok || r.error) throw new Error(r.error || ('Gagal (' + res.status + ')'));
-    st('Selesai ✅ Cek hasilnya di bawah.');
-    tampil(r);
-  } catch (e) {
-    st(e && e.name === 'AbortError' ? 'Kelamaan, coba lagi.' : (e.message || 'Gagal'), true);
-  }
-  $('go').disabled = false;
+/* ---------- TAB TIM ---------- */
+let filterBidang = 'Semua';
+function gambarTim() {
+  const f = $('filter'); f.textContent = '';
+  ['Semua', 'Konten', 'Desain', 'Jualan dan CS', 'Umum'].forEach(n => { const b = el('button', '', n); b.type = 'button'; b.setAttribute('aria-pressed', n === filterBidang); b.onclick = () => { filterBidang = n; gambarTim(); }; f.appendChild(b); });
+  const d = $('daftar'); d.textContent = '';
+  STAF.filter(a => filterBidang === 'Semua' || a.bidang === filterBidang).forEach(a => d.appendChild(kartuKaryawan(a)));
+}
+
+/* ---------- TAB KERJA ---------- */
+let agenAktif = 'manajer'; const LOG = {}; let bahan = null, sibuk = false, foto = null;
+const logDari = id => LOG[id] || (LOG[id] = []);
+function gambarProyek() {
+  const s = $('selProyek'); s.textContent = '';
+  PROYEK.forEach(p => { const o = el('option', '', p.nama); o.value = p.nama; s.appendChild(o); }); s.value = AKTIF;
+  $('brief').value = proyekNow().brief || '';
+  $('profilBisnis').value = PROFIL;
+}
+$('selProyek').onchange = e => { AKTIF = e.target.value; simpan('kantor_aktif', AKTIF); $('brief').value = proyekNow().brief || ''; };
+$('brief').onchange = () => { proyekNow().brief = $('brief').value.trim(); simpan('kantor_proyek', PROYEK); toast('Catatan disimpan'); };
+$('profilBisnis').onchange = () => { PROFIL = $('profilBisnis').value.trim() || PROFIL_AWAL; $('profilBisnis').value = PROFIL; simpan('kantor_profil', PROFIL); toast('Profil bisnis disimpan'); };
+$('proyekBaru').onclick = () => {
+  const n = (prompt('Nama proyek baru') || '').trim().slice(0, 40); if (!n) return;
+  if (PROYEK.some(p => p.nama.toLowerCase() === n.toLowerCase())) return toast('Nama proyek sudah ada');
+  PROYEK.push({ nama: n, brief: '' }); AKTIF = n; simpan('kantor_proyek', PROYEK); simpan('kantor_aktif', AKTIF); gambarProyek();
 };
+function gambarKerja() {
+  gambarProyek();
+  const o = $('orang'); o.textContent = '';
+  const daftar = [MANAJER, ...TIM.map(id => ADA[id])];
+  if (!daftar.some(a => a.id === agenAktif)) agenAktif = 'manajer';
+  daftar.forEach(a => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', a.id === agenAktif); const s = el('span', 'a'); s.appendChild(wajah(a)); b.appendChild(s); b.appendChild(document.createTextNode(a.nama)); b.onclick = () => { agenAktif = a.id; gambarKerja(); }; o.appendChild(b); });
+  const area = $('area'); area.textContent = '';
+  if (!TIM.length && agenAktif === 'manajer') {
+    const k = el('div', 'card kosong', ''); k.appendChild(el('b', '', 'Belum ada karyawan')); k.appendChild(document.createTextNode('Rekrut dulu di tab Tim, lalu Laras bisa membagi tugas ke mereka.'));
+    const b = el('button', 'btn accent kecil', 'Buka tab Tim'); b.type = 'button'; b.style.marginTop = '10px'; b.onclick = () => ke('tim'); k.appendChild(document.createElement('br')); k.appendChild(b); area.appendChild(k); return;
+  }
+  const log = el('div'); log.id = 'log'; area.appendChild(log);
+  const bh = el('div', 'bahan' + (bahan ? ' on' : '')); bh.id = 'bahan'; const bs = el('span', '', bahan ? 'Bahan dari ' + ADA[bahan.dari].nama + ': ' + bahan.teks.replace(/\s+/g, ' ').slice(0, 80) : ''); const bx = el('button', '', '✕'); bx.type = 'button'; bx.setAttribute('aria-label', 'Lepas bahan'); bx.onclick = () => { bahan = null; gambarKerja(); }; bh.appendChild(bs); bh.appendChild(bx); area.appendChild(bh);
+  const krm = el('div', 'krm'); const ta = el('textarea'); ta.id = 'ps'; ta.maxLength = 3000; ta.setAttribute('aria-label', 'Pesan'); ta.placeholder = agenAktif === 'manajer' ? 'Tulis tugas besar, misal: bikin kampanye konten seminggu untuk snack baru' : 'Tulis tugas untuk ' + ADA[agenAktif].nama;
+  const kb = el('button', 'btn accent', 'Kirim'); kb.type = 'button'; kb.id = 'kirim'; if (agenAktif !== 'manajer') {
+    const chip = el('div', 'bahan' + (foto ? ' on' : '')); chip.id = 'fotoChip'; const cs = el('span', '', foto ? '📷 Foto dilampirkan' : ''); const cx = el('button', '', '✕'); cx.type = 'button'; cx.onclick = () => { foto = null; chip.classList.remove('on'); };
+    chip.appendChild(cs); chip.appendChild(cx); area.appendChild(chip);
+    const fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'image/*'; fi.hidden = true;
+    const ambilFoto = async (inp) => { const f = inp.files && inp.files[0]; if (!f) return; const u = URL.createObjectURL(f); const k = await kecilkan(u, 1024, 0.8); URL.revokeObjectURL(u); if (!k) return toast('Foto tidak bisa dibaca'); foto = { mime: 'image/jpeg', data: k.split(',')[1], url: k, file: f }; chip.classList.add('on'); cs.textContent = '📷 Foto dilampirkan: ' + f.name.slice(0, 30); inp.value = ''; };
+    fi.onchange = () => ambilFoto(fi);
+    const fc2 = document.createElement('input'); fc2.type = 'file'; fc2.accept = 'image/*'; fc2.setAttribute('capture', 'environment'); fc2.hidden = true; fc2.onchange = () => ambilFoto(fc2);
+    const kb2 = el('button', 'btn polos', '📸'); kb2.type = 'button'; kb2.setAttribute('aria-label', 'Foto langsung dari kamera'); kb2.onclick = () => fc2.click();
+    const fb = el('button', 'btn polos', '🖼️'); fb.type = 'button'; fb.setAttribute('aria-label', 'Pilih foto dari galeri'); fb.onclick = () => fi.click(); krm.appendChild(kb2); krm.appendChild(fc2); krm.appendChild(fb); krm.appendChild(fi);
+  }
+  krm.appendChild(ta); krm.appendChild(kb); area.appendChild(krm);
+  kb.onclick = kirim; ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); kirim(); } });
+  isiLog();
+}
+function gelembung(wadah, teks, me, dari, fotoUrl) {
+  const d = el('div', 'm ' + (me ? 'me' : 'ai')); if (!me && dari) d.appendChild(el('div', 'dari', dari)); if (fotoUrl) { const im = el('img', me ? 'fotoc kecil' : 'fotoc'); im.src = fotoUrl; im.alt = 'Foto produk'; d.appendChild(im); } const t = el('div', '', teks); d.appendChild(t); wadah.appendChild(d); wadah.scrollTop = wadah.scrollHeight; d._t = t; return d;
+}
+async function bagikanFoto(file, teks) {
+  const f = file || null; await salin(teks);
+  try { if (f && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: teks }); toast('Caption sudah disalin. Kalau kosong, tempel saja.'); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  if (f) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name || 'foto.jpg'; document.body.appendChild(a); a.click(); a.remove(); }
+  toast('Caption disalin dan foto terunduh. Buka Facebook atau TikTok, pilih foto, lalu tempel caption.');
+}
+function panelPosting(d, teks, m) {
+  if (d.querySelector('.pnlpost')) return;
+  const w = el('div', 'pnlpost'); w.appendChild(el('div', 'muted', 'Cek dan edit caption dulu. Foto + caption ini akan diposting ke Page Facebook-mu.'));
+  const ta = document.createElement('textarea'); ta.value = teks; ta.maxLength = 2000; ta.rows = 6; w.appendChild(ta);
+  const bar = el('div', 'aksi'); const ya = el('button', 'btn kecil accent', 'Ya, posting sekarang'); ya.type = 'button'; const tdk = el('button', 'btn kecil polos', 'Batal'); tdk.type = 'button';
+  bar.appendChild(ya); bar.appendChild(tdk); w.appendChild(bar); d.appendChild(w);
+  tdk.onclick = () => w.remove();
+  ya.onclick = async () => {
+    const cap = ta.value.trim(); if (!cap) return toast('Caption masih kosong');
+    ya.disabled = true; tdk.disabled = true; ya.textContent = 'Mengirim...';
+    try {
+      await panggil({ mode: 'posting', caption: cap, foto: { data: m.fotoHasil.split(',')[1] } }, 60000);
+      w.textContent = ''; w.appendChild(el('div', 'muted', '✓ Terkirim ke Make. Cek Page Facebook-mu beberapa detik lagi.'));
+    } catch (e) { ya.disabled = false; tdk.disabled = false; ya.textContent = 'Ya, posting sekarang'; toast(e.message || 'Gagal mengirim'); }
+  };
+}
+function aksiHasil(d, agen, teks, judulAsal, m) {
+  const a = el('div', 'aksi');
+  const mk = (txt, fn, cls) => { const b = el('button', 'btn kecil ' + (cls || 'polos'), txt); b.type = 'button'; b.onclick = fn; a.appendChild(b); return b; };
+  if (m && m.fotoHasil) mk('📤 Bagikan foto + caption', () => bagikanFoto(m.fotoFile, teks), 'accent');
+  if (m && m.fotoHasil) mk('🚀 Posting ke Page', () => panelPosting(d, teks, m));
+  mk('Salin', () => salin(teks));
+  if (m && m.fotoHasil) mk('Unduh foto', () => { const f = m.fotoFile; const x = document.createElement('a'); x.href = f ? URL.createObjectURL(f) : m.fotoHasil; x.download = (f && f.name) || 'foto.jpg'; document.body.appendChild(x); x.click(); x.remove(); });
+  const sv = mk('Simpan ke Drive', () => { simpanDrive(agen, teks, judulAsal); sv.textContent = 'Tersimpan ✓'; sv.disabled = true; });
+  if (agen !== 'manajer') mk('Oper ke karyawan lain', () => { bahan = { dari: agen, teks }; const lain = TIM.filter(x => x !== agen); agenAktif = lain[0] || agen; gambarKerja(); toast('Pilih karyawan penerima, lalu tulis tugasnya'); });
+  d.appendChild(a);
+}
+function isiLog() {
+  const log = $('log'); if (!log) return; log.textContent = '';
+  const L = logDari(agenAktif);
+  if (!L.length) { const a = ADA[agenAktif]; gelembung(log, agenAktif === 'manajer' ? 'Aku Laras, manajer proyek. Tulis tugas besarnya, nanti kubagi ke karyawan yang cocok dari timmu dan kujalankan satu per satu.' : 'Aku ' + a.nama + ', ' + a.jabatan.toLowerCase() + '. ' + a.ds, false, a.nama); return; }
+  L.forEach(m => {
+    if (m.jenis === 'rencana') return tampilRencana(log, m.data);
+    const d = gelembung(log, m.teks, m.me, m.dari ? m.dari : null, m.me ? m.foto : m.fotoHasil);
+    if (!m.me && m.agen && !m.error) aksiHasil(d, m.agen, m.teks, m.judul, m);
+  });
+}
+async function kirim() {
+  const ta = $('ps'); const t = ta.value.trim(); if (!t || sibuk) return;
+  const ag = agenAktif; const log = $('log'); ta.value = '';
+  if (ag === 'manajer') return kirimManajer(t, log);
+  sibuk = true; const L = logDari(ag);
+  const adaFoto = !!foto; const fotoKirim = foto; foto = null; const fc = $('fotoChip'); if (fc) fc.classList.remove('on');
+  L.push({ me: true, teks: t, foto: adaFoto ? fotoKirim.url : null }); gelembung(log, t, true, null, adaFoto ? fotoKirim.url : null);
+  gelembung(log, 'Lagi mengerjakan...', false, ADA[ag].nama);
+  try {
+    const r = await panggil({ mode: 'chat', agen: ag, message: t + (adaFoto ? '\n\n(Ada foto produk terlampir. Tulis caption siap posting untuk foto ini, langsung bisa ditempel ke Facebook atau TikTok. Tanpa kalimat pembuka atau penutup, tanpa pilihan panjang. Satu caption utama plus hashtag.)' : ''), history: L.filter(m => m.teks && !m.jenis).slice(-11, -1).map(m => ({ role: m.me ? 'user' : 'model', text: m.teks })), proyek: proyekNow().nama, brief: briefGabung(), konteks: bahan ? bahan.teks.slice(0, 4000) : '', gambar: fotoKirim ? { mime: fotoKirim.mime, data: fotoKirim.data } : undefined }, 70000);
+    bahan = null; const bh = $('bahan'); if (bh) bh.classList.remove('on');
+    L.push({ me: false, teks: r.reply, agen: ag, dari: ADA[ag].nama, judul: t, fotoHasil: adaFoto ? fotoKirim.url : null, fotoFile: adaFoto ? fotoKirim.file : null }); isiLog();
+  } catch (e) { L.push({ me: false, teks: e.message, error: true, dari: ADA[ag].nama }); isiLog(); }
+  sibuk = false;
+}
+
+/* ---------- manajer ---------- */
+async function kirimManajer(t, log) {
+  if (sibuk) return; sibuk = true; const L = logDari('manajer');
+  L.push({ me: true, teks: t }); gelembung(log, t, true);
+  gelembung(log, 'Laras lagi menyusun rencana...', false, 'Laras');
+  try {
+    const r = await panggil({ mode: 'manajer', tugas: t, tim: TIM, proyek: proyekNow().nama, brief: briefGabung() }, 60000);
+    L.push({ jenis: 'rencana', data: { tugas: t, ringkas: r.ringkas, catatan: r.catatan, rencana: r.rencana.map(x => Object.assign({}, x, { status: 'tunggu', hasil: '' })) } });
+  } catch (e) { L.push({ me: false, teks: e.message, error: true, dari: 'Laras' }); }
+  sibuk = false; isiLog();
+}
+function tampilRencana(log, data) {
+  const d = el('div', 'm ai rencana'); d.appendChild(el('div', 'dari', 'Laras: rencana kerja'));
+  d.appendChild(el('div', '', data.ringkas || 'Rencana siap.'));
+  const ol = el('ol'); data.rencana.forEach((s) => { const li = el('li'); const st = { tunggu: 'menunggu', kerja: 'lagi dikerjakan…', beres: 'beres ✓', gagal: 'gagal' }[s.status]; li.appendChild(el('b', '', ADA[s.agen].nama + ' (' + s.jabatan + ')')); li.appendChild(document.createTextNode(' — ' + st)); li.appendChild(el('div', 'ket', s.instruksi.slice(0, 160) + (s.instruksi.length > 160 ? '…' : ''))); ol.appendChild(li); });
+  d.appendChild(ol); if (data.catatan) d.appendChild(el('div', 'ket', 'Catatan: ' + data.catatan));
+  const a = el('div', 'aksi'); const sudah = data.rencana.every(s => s.status === 'beres');
+  const mulai = data.rencana.findIndex(s => s.status !== 'beres');
+  const b = el('button', 'btn accent kecil', sudah ? 'Semua beres ✓' : mulai > 0 || data.rencana.some(s => s.status === 'gagal') ? 'Lanjutkan' : 'Jalankan semua'); b.type = 'button'; b.disabled = sudah || sibuk; b.onclick = () => jalankanRencana(data); a.appendChild(b); d.appendChild(a);
+  log.appendChild(d); log.scrollTop = log.scrollHeight;
+}
+async function jalankanRencana(data) {
+  if (sibuk) return; sibuk = true; const log = $('log');
+  const hasilAwal = data.rencana.filter(s => s.status === 'beres').map(s => ADA[s.agen].nama + ' (' + s.jabatan + '):\n' + s.hasil);
+  try {
+    for (let i = 0; i < data.rencana.length; i++) {
+      const s = data.rencana[i]; if (s.status === 'beres') continue;
+      s.status = 'kerja'; isiLog(); if (TAB_AKTIF === 'beranda') gambarBeranda();
+      try {
+        const r = await panggil({ mode: 'chat', agen: s.agen, message: s.instruksi, history: [], proyek: proyekNow().nama, brief: briefGabung(), konteks: hasilAwal.join('\n\n').slice(-4000) }, 70000);
+        s.status = 'beres'; s.hasil = r.reply; hasilAwal.push(ADA[s.agen].nama + ' (' + s.jabatan + '):\n' + r.reply);
+        logDari(s.agen).push({ me: true, teks: s.instruksi }); logDari(s.agen).push({ me: false, teks: r.reply, agen: s.agen, dari: ADA[s.agen].nama, judul: s.instruksi });
+        simpanDrive(s.agen, r.reply, s.instruksi, true);
+        logDari('manajer').push({ me: false, teks: r.reply, agen: s.agen, dari: ADA[s.agen].nama + ' (langkah ' + (i + 1) + ')', judul: s.instruksi, otomatis: true });
+      } catch (e) { s.status = 'gagal'; logDari('manajer').push({ me: false, teks: ADA[s.agen].nama + ' gagal: ' + e.message, error: true, dari: 'Laras' }); throw e; }
+      isiLog();
+    }
+    toast('Semua langkah beres, tersimpan di Drive');
+  } catch (e) { /* pesan sudah masuk log */ }
+  sibuk = false; isiLog(); if (TAB_AKTIF === 'beranda') gambarBeranda();
+}
+
+/* ---------- DRIVE ---------- */
+function simpanDrive(agen, teks, judul, diam) {
+  DRIVE.unshift({ id: Date.now() + Math.random().toString(36).slice(2, 6), agen, proyek: proyekNow().nama, judul: String(judul || teks).replace(/\s+/g, ' ').slice(0, 70), teks, waktu: new Date().toISOString() });
+  DRIVE = DRIVE.slice(0, 300); simpan('kantor_drive', DRIVE); if (!diam) toast('Tersimpan di Drive');
+}
+let filterDrv = 'Semua';
+function gambarDrive() {
+  const s = $('drvProyek'); s.textContent = '';
+  ['Semua', '__gambar', ...PROYEK.map(p => p.nama)].forEach(n => { const o = el('option', '', n === 'Semua' ? 'Semua proyek' : n === '__gambar' ? '🎨 Gambar AI' : n); o.value = n; s.appendChild(o); }); if ([...s.options].some(o => o.value === filterDrv)) s.value = filterDrv; else filterDrv = 'Semua';
+  const w = $('drv'); w.textContent = '';
+  const isi = DRIVE.filter(d => filterDrv === 'Semua' || (filterDrv === '__gambar' ? !!d.gambar : d.proyek === filterDrv));
+  if (!isi.length) { const k = el('div', 'kosong'); k.appendChild(el('b', '', 'Drive masih kosong')); k.appendChild(document.createTextNode('Di tab Kerja, ketuk "Simpan ke Drive" pada hasil yang bagus.')); w.appendChild(k); return; }
+  isi.forEach(d => {
+    const k = el('div', 'card drv'); k.appendChild(el('div', 'jd', d.judul)); k.appendChild(el('div', 'mt', (ADA[d.agen] ? ADA[d.agen].nama + ' · ' + ADA[d.agen].jabatan : d.agen) + ' · ' + d.proyek + ' · ' + new Date(d.waktu).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })));
+    if (d.gambar) { const im = el('img', 'gmb'); im.src = d.gambar; im.alt = d.judul; k.appendChild(im); }
+    const tx = el('div', 'tx tutup', d.teks); tx.onclick = () => tx.classList.toggle('tutup'); k.appendChild(tx);
+    const a = el('div', 'aksi'); const mk = (t, fn) => { const b = el('button', 'btn kecil polos', t); b.type = 'button'; b.onclick = fn; a.appendChild(b); };
+    if (d.gambar) mk('Unduh gambar', () => unduhGambar(d.gambar, d.judul)); mk('Salin', () => salin(d.teks)); mk('Unduh .txt', () => unduh((d.judul.replace(/[^\w\s-]/g, '').trim().slice(0, 40) || 'hasil') + '.txt', d.teks));
+    mk('Hapus', () => { if (!confirm('Hapus hasil ini dari Drive?')) return; DRIVE = DRIVE.filter(x => x.id !== d.id); simpan('kantor_drive', DRIVE); gambarDrive(); });
+    k.appendChild(a); w.appendChild(k);
+  });
+}
+$('drvProyek').onchange = e => { filterDrv = e.target.value; gambarDrive(); };
+$('unduhSemua').onclick = () => {
+  const isi = DRIVE.filter(d => filterDrv === 'Semua' || (filterDrv === '__gambar' ? !!d.gambar : d.proyek === filterDrv)); if (!isi.length) return toast('Drive kosong');
+  unduh('kantor-ai-drive.txt', isi.map(d => '=== ' + d.judul + '\n' + (ADA[d.agen] ? ADA[d.agen].nama : d.agen) + ' · ' + d.proyek + ' · ' + d.waktu + '\n\n' + d.teks).join('\n\n----------\n\n'));
+};
+
+/* ---------- cari (global, filter ringan di Tim) ---------- */
+$('cariGlobal').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  if (!q) { if (TAB_AKTIF !== 'tim') ke('tim'); gambarTim(); return; }
+  if (TAB_AKTIF !== 'tim') ke('tim');
+  const d = $('daftar'); d.textContent = '';
+  STAF.filter(a => (filterBidang === 'Semua' || a.bidang === filterBidang) && (a.nama.toLowerCase().includes(q) || a.jabatan.toLowerCase().includes(q) || a.ds.toLowerCase().includes(q))).forEach(a => d.appendChild(kartuKaryawan(a)));
+});
+
+/* ---------- GAMBAR AI (Dewi) ---------- */
+const GB_GAYA = [['foto', 'Foto Asli'], ['kartun', 'Kartun'], ['poster', 'Poster Jualan'], ['3d', '3D']];
+const GB_RASIO = [['1:1', 'Kotak 1:1 (Feed)'], ['9:16', 'Portrait 9:16 (Reels/TikTok)'], ['16:9', 'Landscape 16:9 (FB/YouTube)'], ['4:5', '4:5 (IG)']];
+let gbGaya = 'foto', gbRasio = '1:1', gbSibuk = false, gbTerakhir = null;
+function unduhGambar(src, nama) { const a = document.createElement('a'); a.href = src; a.download = ((nama || 'gambar').replace(/[^\w\s-]/g, '').trim().slice(0, 40) || 'gambar') + '.' + (src.startsWith('data:image/png') ? 'png' : 'jpg'); document.body.appendChild(a); a.click(); a.remove(); }
+function kecilkan(src, maks, q) { return new Promise(ok => { const im = new Image(); im.onload = () => { try { const r = Math.min(1, maks / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * r); c.height = Math.round(im.height * r); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', q)); } catch (e) { ok(null); } }; im.onerror = () => ok(null); im.src = src; }); }
+function pilihanGb(wadahId, daftar, getter, setter) {
+  const w = $(wadahId); w.textContent = '';
+  daftar.forEach(([k, l]) => { const b = el('button', '', l); b.type = 'button'; b.setAttribute('aria-pressed', getter() === k); b.onclick = () => { setter(k); pilihanGb(wadahId, daftar, getter, setter); }; w.appendChild(b); });
+}
+function gambarGambar() {
+  const av = $('gbAv'); if (!av.firstChild) av.appendChild(wajah(ADA['gambar']));
+  pilihanGb('gbGaya', GB_GAYA, () => gbGaya, v => gbGaya = v);
+  pilihanGb('gbRasio', GB_RASIO, () => gbRasio, v => gbRasio = v);
+  $('polKey').value = POLKEY;
+}
+function tampilHasilGb(src, desk) {
+  const o = $('gbOut'); o.textContent = '';
+  const w = el('div', 'gb-hasil'); const im = el('img'); im.src = src; im.alt = 'Hasil gambar AI'; w.appendChild(im);
+  const a = el('div', 'aksi');
+  const mk = (t, fn, cls) => { const b = el('button', 'btn kecil ' + (cls || 'polos'), t); b.type = 'button'; b.onclick = fn; a.appendChild(b); };
+  mk('Download', () => unduhGambar(src, desk), 'accent');
+  mk('Simpan ke Drive', async () => {
+    const kecil = await kecilkan(src, 720, 0.8); if (!kecil) return toast('Gambar ini tidak bisa disimpan ke Drive. Pakai Download.');
+    const ada = DRIVE.filter(d => d.gambar); if (ada.length >= 25) { const tua = ada[ada.length - 1]; DRIVE = DRIVE.filter(x => x.id !== tua.id); }
+    DRIVE.unshift({ id: Date.now() + Math.random().toString(36).slice(2, 6), agen: 'gambar', proyek: proyekNow().nama, judul: desk.replace(/\s+/g, ' ').slice(0, 70), teks: desk, gambar: kecil, waktu: new Date().toISOString() });
+    try { localStorage.setItem('kantor_drive', JSON.stringify(DRIVE)); toast('Tersimpan di Drive > Gambar AI'); } catch (e) { DRIVE.shift(); toast('Memori penuh. Hapus beberapa gambar lama di Drive.'); }
+  });
+  mk('Kasih ke Citra (caption)', () => {
+    if (!TIM.includes('caption')) { TIM.push('caption'); simpan('kantor_tim', TIM); }
+    bahan = { dari: 'gambar', teks: 'Gambar untuk postingan: ' + desk }; agenAktif = 'caption'; ke('kerja'); toast('Citra siap bikin caption');
+  });
+  w.appendChild(a); o.appendChild(w);
+}
+$('gbPrompt').onclick = async () => {
+  if (gbSibuk) return;
+  const desk = $('gbDesk').value.trim(); if (!desk) return toast('Tulis dulu mau gambar apa');
+  gbSibuk = true; const btn = $('gbPrompt'); btn.disabled = true; btn.textContent = 'Dewi lagi menulis prompt...';
+  const o = $('gbOut'); o.textContent = '';
+  try {
+    const gy = GB_GAYA.find(x => x[0] === gbGaya)[1], rs = gbRasio;
+    const r = await panggil({ mode: 'chat', agen: 'gambar', message: 'Tulis SATU prompt gambar siap pakai dalam bahasa Inggris (satu paragraf, tanpa penjelasan lain) untuk: ' + desk + '. Gaya: ' + gy + '. Rasio: ' + rs + '. Jangan tambahkan teks atau logo merek di gambar.', history: [], proyek: proyekNow().nama, brief: briefGabung() }, 60000);
+    const w = el('div', 'gb-hasil'); const box = el('div', 'tx'); box.style.cssText = 'white-space:pre-wrap;word-break:break-word;background:var(--soft);border-radius:12px;padding:12px;font-size:14px'; box.textContent = r.reply; w.appendChild(box);
+    const a = el('div', 'aksi'); const mk = (t, fn, c) => { const b = el('button', 'btn kecil ' + (c || 'polos'), t); b.type = 'button'; b.onclick = fn; a.appendChild(b); };
+    mk('Salin prompt', () => salin(r.reply), 'accent');
+    mk('Buka Gemini', () => window.open('https://gemini.google.com/app', '_blank', 'noopener'));
+    mk('Buka Meta AI', () => window.open('https://www.meta.ai/', '_blank', 'noopener'));
+    mk('Simpan ke Drive', () => simpanDrive('gambar', r.reply, 'Prompt: ' + desk));
+    w.appendChild(a); o.appendChild(w);
+  } catch (e) { o.appendChild(el('div', 'gb-err', e.message || 'Gagal')); }
+  finally { gbSibuk = false; btn.disabled = false; btn.textContent = 'Minta Dewi tulis prompt (gratis)'; }
+};
+$('gbBuat').onclick = async () => {
+  if (gbSibuk) return;
+  const desk = $('gbDesk').value.trim(); if (!desk) return toast('Tulis dulu mau gambar apa');
+  gbSibuk = true; const btn = $('gbBuat'); btn.disabled = true; btn.textContent = 'Dewi lagi menggambar...';
+  const o = $('gbOut'); o.textContent = '';
+  try {
+    const r = await panggil({ mode: 'gambar', deskripsi: desk, gaya: gbGaya, rasio: gbRasio }, 80000);
+    if (!r.data) throw new Error('Server tidak mengirim gambar.');
+    tampilHasilGb('data:' + (r.mime || 'image/png') + ';base64,' + r.data, desk);
+  } catch (e) { o.appendChild(el('div', 'gb-err', e.message || 'Gagal bikin gambar')); }
+  finally { gbSibuk = false; btn.disabled = false; btn.textContent = 'Buat Gambar lewat Google (butuh billing)'; }
+};
+
+/* ---------- gambar GRATIS lewat Pollinations (langsung dari browser, tanpa server) ---------- */
+const POL_GAYA = { foto: 'realistic food photography, natural warm lighting, sharp focus', kartun: 'cute colorful cartoon illustration', poster: 'bold eye-catching promotional poster design, clean layout', '3d': 'high quality 3D render, soft studio lighting' };
+const POL_UKURAN = { '1:1': [1024, 1024], '9:16': [768, 1344], '16:9': [1344, 768], '4:5': [896, 1120] };
+let POLKEY = bacaS('kantor_polkey');
+$('polKey').onchange = () => { POLKEY = $('polKey').value.trim(); simpan('kantor_polkey', POLKEY); toast(POLKEY ? 'Kunci disimpan' : 'Kunci dihapus'); };
+const fatal = m => { const e = new Error(m); e.fatal = true; return e; };
+function urlPol(desk) {
+  const u = POL_UKURAN[gbRasio] || [1024, 1024];
+  const p = desk + ', ' + POL_GAYA[gbGaya] + ', no text, no watermark, no logo';
+  const q = 'width=' + u[0] + '&height=' + u[1] + '&seed=' + Math.floor(Math.random() * 1000000);
+  if (POLKEY) return 'https://gen.pollinations.ai/image/' + encodeURIComponent(p) + '?' + q + '&key=' + encodeURIComponent(POLKEY);
+  return 'https://image.pollinations.ai/prompt/' + encodeURIComponent(p) + '?' + q + '&nologo=true&model=flux';
+}
+const blobKeData = b => new Promise((ok, gagal) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => gagal(new Error('Gagal membaca gambar')); r.readAsDataURL(b); });
+async function ambilGambar(url) {
+  const c = new AbortController(); const w = setTimeout(() => c.abort(), 75000);
+  let res;
+  try { res = await fetch(url, { signal: c.signal }); }
+  catch (e) { clearTimeout(w); if (e && e.name === 'AbortError') throw fatal('Pollinations terlalu lama menjawab. Coba lagi sebentar.'); throw e; }
+  clearTimeout(w);
+  if (res.status === 401 || res.status === 403) throw fatal('Pollinations minta kunci. Bikin akun gratis di enter.pollinations.ai, lalu tempel kuncinya di kolom "Kunci Pollinations".');
+  if (res.status === 429) throw fatal('Terlalu sering. Tunggu sekitar 15 detik lalu coba lagi.');
+  if (!res.ok) throw fatal('Pollinations gagal (kode ' + res.status + '). Coba lagi nanti.');
+  const b = await res.blob();
+  if (!b.type || b.type.indexOf('image/') !== 0) throw fatal('Jawaban Pollinations bukan gambar. Coba lagi nanti.');
+  return blobKeData(b);
+}
+function muatLangsung(url) {
+  return new Promise((ok, gagal) => {
+    const im = new Image(); const t = setTimeout(() => gagal(new Error('Gambar tidak muncul dalam 60 detik. Coba lagi.')), 60000);
+    im.onload = () => { clearTimeout(t); ok(url); };
+    im.onerror = () => { clearTimeout(t); gagal(new Error('Pollinations tidak bisa dihubungi atau menolak. Coba lagi nanti, atau isi Kunci Pollinations.')); };
+    im.src = url;
+  });
+}
+$('gbGratis').onclick = async () => {
+  if (gbSibuk) return;
+  const desk = $('gbDesk').value.trim(); if (!desk) return toast('Tulis dulu mau gambar apa');
+  gbSibuk = true; const btn = $('gbGratis'); btn.disabled = true; btn.textContent = 'Dewi lagi menggambar (10 sampai 30 detik)...';
+  const o = $('gbOut'); o.textContent = '';
+  try {
+    const url = urlPol(desk); let src;
+    try { src = await ambilGambar(url); }
+    catch (e) { if (e && e.fatal) throw e; src = await muatLangsung(url); }
+    tampilHasilGb(src, desk);
+  } catch (e) { o.appendChild(el('div', 'gb-err', e.message || 'Gagal bikin gambar')); }
+  finally { gbSibuk = false; btn.disabled = false; btn.textContent = 'Buat Gambar GRATIS (Pollinations)'; }
+};
+
+bangunNav(); gambarBeranda();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
